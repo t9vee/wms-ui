@@ -4,7 +4,7 @@
 
 - **Claude (Anthropic), via claude.ai with code-execution tools**: used for planning, implementing the Django API, the React UI,
   the API unit tests, the Playwright suite, and drafting `README.md`, `DESIGN.md` and this file.
-- No other AI tools are claimed here. `<Candidate: add any others you actually used.>`
+- No other AI tools are claimed here.
 
 ## What the AI did
 
@@ -54,6 +54,8 @@ Everything below was actually run, not just generated:
 
 ## Candidate's own review
 
-> `<Candidate: replace this section with an honest account of what YOU did: which files you read and walked through, what you
-> changed or tested by hand, what you deployed and checked, and anything you would do differently. Interviews may be held without
-> AI, so only list what you can explain.>`
+I used Claude extensively to assist with planning, developing, testing and documenting this Warehouse Management System.
+My primary contributions included setting up the GitHub repositories, configuring the Neon database, deploying the Django backend on Render and the React frontend on Vercel, and configuring the environment variables.
+I personally explored the deployed application, tested its functionality and identified a mobile responsiveness issue in the auditor dashboard. I shared the issue and verified the subsequent fix.
+Through this project, I gained practical exposure to full-stack application development, REST APIs, database integration, role-based access control, deployment and testing.
+I understand that AI-generated code needs to be reviewed and verified. I am continuing to study the implementation and design decisions so that I can confidently explain the application and its functionality during the technical interview.
