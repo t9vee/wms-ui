@@ -79,18 +79,18 @@ npm test
 `npm test` is non-interactive, uses the list + full JSON reporters, and exits non-zero on failure. There is no
 `webServer` block: it tests whatever is running at `UI_BASE_URL` / `API_BASE_URL`.
 
-**What is covered (13 tests, one worker, one shared warehouse):** sign-in/out and route protection; map rendering
+**What is covered (14 tests, one worker, one shared warehouse):** sign-in/out and route protection; map rendering
 (25 cells, A1, text labels, legend); load/unload happy path with client validation and count updates; duplicate pallet,
 duplicate barcode and occupied-destination rejection; a race where another session takes the destination first;
 auditor and technician restrictions checked in the UI **and** directly against the API (403/401); cross-session
 live update within 5 s; dashboard counts, 7-day history ending at today, pallet search; shuttle values match the
 database; full user-admin lifecycle (create, role change, password reset, deactivate, remove) with effects verified on
-the backend; admin-account protection; mobile-width layout and tap targets.
+the backend; admin-account protection; mobile-width layout, tap targets and a dashboard that fits a phone screen.
 
 **Design of the suite:** tests create only `E2E-`-prefixed pallets in cells the seed leaves free and unload them
 afterwards (before and after each test), so runs are repeatable and demo data is untouched.
 
-**Recorded result** (local run, Nov 2026): `13 passed (26.7s)`, 0 failed, 0 skipped. API unit tests: `python manage.py test` ->
+**Recorded result** (local run, Nov 2026): `14 passed (35.5s)`, 0 failed, 0 skipped. API unit tests: `python manage.py test` ->
 44 passed.
 
 > Honest note on the run environment: the sandbox where this was developed could not download Playwright's

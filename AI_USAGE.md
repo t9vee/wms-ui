@@ -13,7 +13,7 @@
 | Interpretation | Read the brief and produced the design decisions recorded in `DESIGN.md` (data model, roles, validation, history definition) |
 | API | Models, partial unique/check constraints, services, DRF views/permissions, token auth, `seed_demo`, migrations |
 | UI | Pages, components, polling hook, auth/toast contexts, responsive layout |
-| Tests | 44 Django tests (API repo) and 13 Playwright end-to-end tests |
+| Tests | 44 Django tests (API repo) and 14 Playwright end-to-end tests |
 | Docs | First drafts of all three documents |
 
 ## How the output was checked
@@ -25,7 +25,7 @@ Everything below was actually run, not just generated:
 - A smoke test of the real server: fresh SQLite -> `migrate` -> `seed_demo` (run twice) -> `runserver` -> login, list, load, unload,
   dashboard and a 403 via `curl`.
 - `tsc -b` (type-check), `oxlint`, and `vite build` for the UI.
-- `npm test` against the running UI + API: **13 Playwright tests passed** (26.7 s). The first runs did **not** pass; see corrections.
+- `npm test` against the running UI + API: **14 Playwright tests passed** (35.5 s). The first runs did **not** pass; see corrections.
 - The Playwright run used an installed Google Chrome (`PLAYWRIGHT_CHROMIUM_EXECUTABLE`) because the development sandbox could not
   download Playwright's Chromium. It has not been run on bundled Chromium by the AI.
 
@@ -41,6 +41,8 @@ Everything below was actually run, not just generated:
    for the user list instead of resetting state in effects. The dashboard route was lazy-loaded to avoid a 700 kB main bundle.
 6. **Environment finding:** Playwright's browser download was blocked by the sandbox network policy. The workaround (an optional env
    var pointing at a local Chrome) was added to the config; it is not required elsewhere.
+
+7. **Mobile layout bug (reported by the candidate from a phone screenshot):** on a phone the dashboard was wider than the screen (a wide table inside a CSS grid stretched the whole page, and the chart's date labels overlapped). The earlier mobile test only covered the map page, so it missed this. Fixed by letting the grid column shrink (`minmax(0,1fr)` and `min-w-0`), showing pallets as cards below the `sm` breakpoint, and shortening the chart labels. Added a Playwright test that checks the dashboard has no sideways scroll at 375 px; it fails on the old code (at its pallet-card assertion) and passes on the new code. A phone-sized screenshot was also inspected by eye.
 
 ## Remaining uncertainty
 

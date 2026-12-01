@@ -417,4 +417,15 @@ test.describe('mobile layout', () => {
     await expect(page.getByTestId('pallet-details')).toContainText(p.pallet)
     expect(API).toBeTruthy()
   })
+
+  test('dashboard does not scroll sideways and lists pallets as cards on a phone', async ({ page, context }) => {
+    await signedIn(context, 'auditor')
+    await page.goto('/dashboard')
+    await expect(page.getByTestId('history-chart')).toBeVisible()
+    await expect(page.locator('[data-testid^="pallet-card-"]').first()).toBeVisible()
+    await expect(page.getByTestId('pallet-table')).toBeHidden() // the wide table is desktop-only
+
+    const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+    expect(fits, 'page must not be wider than the phone screen').toBe(true)
+  })
 })
