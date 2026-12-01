@@ -7,9 +7,9 @@ status, auditor dashboard and user administration. It talks to a Django REST Fra
 | --- | --- |
 | **UI repository** | `https://github.com/t9vee/wms-ui` (this repo) |
 | **API repository** | `https://github.com/t9vee/wms-api` (setup README at its root) |
-| **Hosted UI** | `<HOSTED_UI_URL>` |
-| **Hosted API** | `<HOSTED_API_URL>` (health check: `/health/`) |
-| **Browser login** | `<HOSTED_UI_URL>/login` |
+| **Hosted UI** | `https://wms-ui-tau.vercel.app` |
+| **Hosted API** | `https://wms-api-lzi0.onrender.com` (health check: `/health/`) |
+| **Browser login** | `https://wms-ui-tau.vercel.app/login` |
 
 More documentation: [DESIGN.md](DESIGN.md) (decisions and trade-offs) and [AI_USAGE.md](AI_USAGE.md).
 
